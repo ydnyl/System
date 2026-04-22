@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revolve Gadgets</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-text { color: #D4AF37; }
+        .gold-bg { background-color: #D4AF37; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* ============================================== */
+        /*              SYSTEM PAGES                      */
+        /* ============================================== */
+        .page {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #000;
+        }
+
+        /* FORM PAGE */
+        #formPage {
+            background: linear-gradient(135deg, #2c1810 0%, #000000 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(0,0,0,0.8);
+            padding: 50px 30px;
+            border-radius: 20px;
+            border: 1px solid #D4AF37;
+            text-align: center;
+        }
+
+        /* MAIN CONTENT */
+        #mainContent {
+            display: none;
+            padding-top: 140px;
+            padding-bottom: 50px;
+        }
+
+        /* ============================================== */
+        /*                FORM STYLING                    */
+        /* ============================================== */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #D4AF37;
+            font-size: 14px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #444;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:active { transform: scale(0.95); }
+        .btn-primary { background: #D4AF37; color: #000; }
+        .btn-outline { background: transparent; border: 1px solid #555; color: #fff; }
+
+        /* ============================================== */
+        /*                NAVIGATION                      */
+        /* ============================================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.95);
+            padding: 15px 0;
+            z-index: 999;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            margin-top: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            padding: 5px 0;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a.active { color: #D4AF37; }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #D4AF37;
+        }
+
+        /* ============================================== */
+        /*                CONTENT SECTIONS                */
+        /* ============================================== */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0px); }
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 30px 0;
+            align-items: center;
+            text-align: center;
+        }
+
+        @media(min-width: 768px) {
+            .hero { flex-direction: row; text-align: left; }
+        }
+
+        .hero-text h2 { font-size: 36px; margin-bottom: 20px; }
+        .hero-text p { color: #aaa; line-height: 1.6; margin-bottom: 25px; }
+
+        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        @media(min-width: 768px) { .hero-buttons { justify-content: flex-start; } }
+
+        /* ============================================== */
+        /*           3D CARDS & ANIMATION                 */
+        /* ============================================== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card-3d {
+            background: #111;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: floatUp 4s ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .card-3d:nth-child(2) { animation-delay: 1s; }
+        .card-3d:nth-child(3) { animation-delay: 2s; }
+
+        .card-3d:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+            border-color: #D4AF37;
+        }
+
+        .product-img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* ANIMATION FOR PHONE */
+        .phone-gif {
+            max-width: 300px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ============================================== */
+        /*                POPUP MODAL STYLING             */
+        /* ============================================== */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 999999; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.95);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: #111;
+            margin: 5% auto;
+            padding: 30px;
+            border: 1px solid #D4AF37;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #D4AF37;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #modalImage {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 20px auto;
+            border: 2px solid #333;
+        }
+
+        /* COLOR OPTIONS */
+        .color-options {
+            margin: 25px 0;
+        }
+
+        .color-options h4 {
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+
+        .color-dots {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .color-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .color-dot:hover, .color-dot.active {
+            transform: scale(1.2);
+            border-color: #fff;
+        }
+
+        .color-black { background: #1a1a1a; }
+        .color-white { background: #f0f0f0; }
+        .color-red { background: #E74C3C; }
+
+        /* DESCRIPTION */
+        #modalDescription {
+            color: #ccc;
+            line-height: 1.6;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        /* ============================================== */
+        /*                ORDER FORM STYLING              */
+        /* ============================================== */
+        #orderFormSection {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .pay-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid #444;
+            background: #222;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pay-btn.active {
+            border-color: #D4AF37;
+            background: #D4AF37;
+            color: #000;
+        }
+        @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+@keyframes float1 {
+    0%   { transform: translateY(0px) rotate(0.5deg); }
+    50%  { transform: translateY(-15px) rotate(-0.5deg); }
+    100% { transform: translateY(0px) rotate(0.5deg); }
+}
+
+@keyframes float2 {
+    0%   { transform: translateY(-10px) rotate(-0.5deg); }
+    50%  { transform: translateY(5px) rotate(0.5deg); }
+    100% { transform: translateY(-10px) rotate(-0.5deg); }
+}
+
+/* ✅ EPEKTO KAPAG PININDOT O PINATUNGAN ✅ */
+div[onclick*="openModal"]:hover {
+    transform: scale(1.08) translateY(-10px) !important;
+    box-shadow: 0 10px 35px rgba(212, 175, 55, 0.4) !important;
+}
+}
+        
+
+    </style>
+</head>
+<body>
+
+<!-- ============================================== -->
+<!--             PAGE 1: FORM SYSTEM               -->
+<!-- ============================================== -->
+<div id="formPage" style="position:relative; width:100%; height:100vh; display:flex; justify-content:space-between; align-items:center; background:#000; padding:0 50px; overflow:hidden;">
+
+    <!-- ============================================== -->
+    <!-- VIDEO BACKGROUND EFFECT -->
+    <!-- ============================================== -->
+    <div class="vid" style="position:fixed; top:0; left:0; width:100%; height:100%; overflow:hidden; z-index:-1;">
+        <video autoplay muted loop style="width:100%; height:100%; object-fit:cover; opacity:0.15;">
+            <source src="rain.mp4" type="video/mp4">
+        </video>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- DITO YUNG FORM MO (NASA KALIWA) -->
+    <!-- ============================================== -->
+    <div style="width:40%; text-align:left; z-index:10;">
+        
+        <p style="color:#aaa; font-size:18px; margin:0;">Welcome</p>
+        <h1 style="color:white; font-size:60px; margin:0; line-height:1.2; font-family:serif;">RevolveGadgets</h1>
+        <p style="color:#aaa; font-size:20px; margin-bottom:30px;">Please enter your details</p>
+
+        <div style="margin:20px 0;">
+            <label style="color:gold; font-size:16px;">Full Name</label>
+            <input type="text" id="fullname" placeholder="Enter your name" 
+                   style="width:100%; padding:15px; margin:10px 0; background:#111; border:1px solid #333; border-radius:8px; color:white; font-size:16px; outline:none; transition:border 0.3s;"
+                   onfocus="this.style.borderColor='gold'">
+        </div>
+
+        <div style="margin:20px 0;">
+            <label style="color:gold; font-size:16px;">Age</label>
+            <input type="number" id="userage" placeholder="Enter your age" 
+                   style="width:100%; padding:15px; margin:10px 0; background:#111; border:1px solid #333; border-radius:8px; color:white; font-size:16px; outline:none; transition:border 0.3s;"
+                   onfocus="this.style.borderColor='gold'">
+        </div>
+
+        <div style="margin:20px 0;">
+            <label style="color:gold; font-size:16px;">Address</label>
+            <input type="text" id="useraddress" placeholder="Enter your address" 
+                   style="width:100%; padding:15px; margin:10px 0; background:#111; border:1px solid #333; border-radius:8px; color:white; font-size:16px; outline:none; transition:border 0.3s;"
+                   onfocus="this.style.borderColor='gold'">
+        </div>
+
+        <div style="margin:20px 0;">
+            <label style="color:gold; font-size:16px; display:block; margin-bottom:8px;">Gender</label>
+            <div style="display:flex; gap:15px;">
+                <span onclick="selectGender('male', this)" style="font-size:30px; cursor:pointer; transition:all 0.2s; opacity:0.5; color:white;"
+                      onmouseover="this.style.opacity='1'"
+                      onmouseout="if(!this.classList.contains('selected')) this.style.opacity='0.5'">♂️</span>
+                <span onclick="selectGender('female', this)" style="font-size:30px; cursor:pointer; transition:all 0.2s; opacity:0.5; color:white;"
+                      onmouseover="this.style.opacity='1'"
+                      onmouseout="if(!this.classList.contains('selected')) this.style.opacity='0.5'">♀️</span>
+            </div>
+        </div>
+
+        <button onclick="submitForm()" 
+                style="background:gold; color:black; padding:15px 40px; font-size:20px; font-weight:bold; border:none; border-radius:50px; margin-top:20px; cursor:pointer; box-shadow:0 0 20px gold;">
+            ENTER
+        </button>
+
+    </div>
+    <!-- ============================================== -->
+
+
+    <!-- ============================================== -->
+    <!-- DITO YUNG 3D PHONE IMAGE (NASA KANAN) -->
+    <!-- ============================================== -->
+    <div style="width:50%; display:flex; justify-content:center; align-items:center; position:relative; z-index:5;">
+        
+    <!-- ============================================== -->
+    <!-- DITO YUNG 3D PHONE IMAGE (NASA KANAN) -->
+    <!-- ============================================== -->
+    <div style="width:50%; display:flex; justify-content:center; align-items:center; position:relative; z-index:5;">
+        
+        <!-- DITO YUNG BAGONG CODE NG 3D PHONE -->
+        <div style="width:500px; height:500px; display:flex; justify-content:center; align-items:center; perspective:1000px;">
+            <div style="width:300px; height:600px; background:#111; border-radius:40px; border:8px solid #333; position:relative; transform:rotateY(-20deg) rotateX(10deg); animation:float 6s ease-in-out infinite; box-shadow:0 20px 50px rgba(255,215,0,0.2);">
+                
+                <!-- SCREEN NG PHONE (MAY VIDEO DITO) -->
+                <div style="position:absolute; top:20px; left:20px; right:20px; bottom:20px; background:#000; border-radius:30px; overflow:hidden;">
+                    <video autoplay muted loop style="width:100%; height:100%; object-fit:cover;">
+                        <source src="rain.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <!-- BUTTON SA GILID -->
+                <div style="position:absolute; top:100px; right:-8px; width:5px; height:50px; background:#333; border-radius:3px;"></div>
+                <div style="position:absolute; top:150px; right:-8px; width:5px; height:80px; background:#333; border-radius:3px;"></div>
+            </div>
+        </div>
+        <!-- ============================================== -->
+
+        <!-- EFFECT SA PALIBOT -->
+        <div style="position:absolute; width:100%; height:100%; background:radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);"></div>
+
+    </div>
+
+
+    </div>
+
+</div>
+
+<!-- ============================================== -->
+<!--             PAGE 2: MAIN SYSTEM                -->
+<!-- ============================================== -->
+<div id="mainContent">
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="gold-text"></span> <strong>Revolve Gadgets</strong>
+            </div>
+            <div>
+                <button class="btn-outline" style="padding:8px 15px; border-radius:20px; cursor:pointer;" type="button" onclick="leaveSystem()">LEAVE</button>
+            </div>
+        </div>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a class="active" onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('products')">Products</a></li>
+                <li><a onclick="showPage('locations')">Locations</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+
+<!-- HOME -->
+<div id="home" class="section active">
+    <div class="hero" style="display:flex; justify-content:space-between; align-items:center; min-height:85vh; padding:30px 5%; flex-wrap:wrap;">
+        
+        <!-- 📝 TEKSTO SA KALIWA -->
+        <div class="hero-text" style="flex:1 1 300px; padding:20px;">
+            <h2 style="font-size:clamp(28px, 5vw, 48px); line-height:1.2; margin:15px 0; color:white;">
+                Revolve Gadgets <br>
+                <span class="gold-text">Order Your Gadgets</span>
+            </h2>
+            <p style="color:#aaa; font-size:clamp(14px, 2vw, 18px); max-width:500px; margin:20px 0;">
+                Easy and fast ordering. Just a few clicks and we will prepare your favorite Gadgets.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showPage('products')" style="padding:15px 40px; font-size:18px; border-radius:50px; background-color:#D4AF37; color:black; border:none; font-weight:bold; cursor:pointer;">
+                    🛒 ORDER
+                </button>
+            </div>
+        </div>
+                    
+        <!-- 📱 LALAGYAN NG MGA PRODUKTO (Nasa Kanan, Magkatabi, May Kilos) -->
+        <div style="display:flex; gap:20px; flex:1 1 300px; justify-content:center; align-items:center; padding:20px; flex-wrap:wrap;">
+
+            <!-- 🟢 IPHONE 13 PRO MAX (MAY KILOS) -->
+            <div onclick="openModal('iPhone 13 Pro Max', 'iphone13pro.jpg', '₱45,999 ₱38,500', 'Premium Grade Titanium design. Stunning Super Retina XDR display. ProMotion technology. Powerful A15 Bionic chip. Advanced camera system. NOW ON SALE!')"
+            style="width:220px; background:#111; border-radius:20px; padding:20px; position:relative; border:2px solid #D4AF37; cursor:pointer; box-shadow:0 0 25px rgba(212, 175, 55, 0.2);
+            animation: float1 4s ease-in-out infinite; transition: all 0.3s ease;">
+
+                <!-- SALE LABEL -->
+                <div style="position:absolute; top:10px; right:10px; background:red; color:white; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:bold; z-index:5;">
+                    SALE -16%
+                </div>
+
+                <!-- LARAWAN -->
+                <img src="iphone13pro.jpg" alt="iPhone 13 Pro Max" style="width:100%; height:180px; object-fit:contain; margin:15px 0; background:transparent;">
+
+                <h3 style="color:white; margin:0; font-size:20px; text-align:center;">iPhone 13 Pro Max</h3>
+                <p style="color:#aaa; font-size:13px; margin:8px 0; text-align:center;">Alpine Green, 256GB</p>
+                <p style="color:#D4AF37; font-size:18px; font-weight:bold; text-align:center;">
+                    <span style="text-decoration: line-through; color:#777; font-size:14px;">₱45,999</span> ₱38,500
+                </p>
+            </div>
+
+            <!-- 🟢 IPHONE 11 PRO MAX (MAY KILOS - IBANG BILIS) -->
+            <div onclick="openModal('iPhone 11 Pro Max', 'iphone11pro.jpg', '₱28,999 ₱22,500', 'Premium Quality OLED Display. A13 Bionic Chip. Triple Camera System. Matibay at Mura. PROMO SALE!')"
+            style="width:220px; background:#111; border-radius:20px; padding:20px; position:relative; border:2px solid #D4AF37; cursor:pointer; box-shadow:0 0 25px rgba(212, 175, 55, 0.2);
+            animation: float2 5s ease-in-out infinite; transition: all 0.3s ease;">
+
+                <!-- SALE LABEL -->
+                <div style="position:absolute; top:10px; right:10px; background:red; color:white; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:bold; z-index:5;">
+                    SALE -22%
+                </div>
+
+                <!-- LARAWAN -->
+                <img src="iphone11pro.jpg" alt="iPhone 11 Pro Max" style="width:100%; height:180px; object-fit:contain; margin:15px 0; background:transparent;">
+
+                <h3 style="color:white; margin:0; font-size:20px; text-align:center;">iPhone 11 Pro Max</h3>
+                <p style="color:#aaa; font-size:13px; margin:8px 0; text-align:center;">Midnight Green, 256GB</p>
+                <p style="color:#D4AF37; font-size:18px; font-weight:bold; text-align:center;">
+                    <span style="text-decoration: line-through; color:#777; font-size:14px;">₱28,999</span> ₱22,500
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+          
+        </div>
+
+        <!-- PRODUCTS -->
+        <div id="products" class="section">
+            <h2 style="text-align:center; font-size:40px; margin-bottom:20px;">Our Products</h2>
+            <div class="grid">
+            
+                <!-- PRODUCT 1 -->
+<div class="card-3d" onclick="openModal('iPhone 17 Pro Max', 'iphone17orange.jpg', '₱70,000', 'Aerospace-grade aluminum design powered by A19 Pro chip. Experience blazing speed, stunning 6.9-inch display, and pro-level 48MP camera system. Ultimate performance for work and play.')">
+  <img src="iphone17orange.jpg" class="product-img">
+  <h3>iPhone 17 Pro Max</h3>
+  <p style="color:#aaa; font-size:14px; margin:10px 0;">Aluminum design, A19 Pro chip</p>
+  <p class="gold-text" style="font-size:20px; font-weight:bold;">₱70,000</p>
+</div>
+
+                <!-- PRODUCT 2 -->
+               <div class="card-3d" onclick="openModal('Samsung Galaxy S24', 'samsung.jpg', '₱45,000', 'Snapdragon 8 Gen 3. Stunning Dynamic AMOLED display and pro-grade camera system. Perfect for daily use and gaming.')">
+  <img src="samsung.jpg" class="product-img">
+  <h3>Samsung Galaxy S24</h3>
+  <p style="color:#aaa; font-size:14px; margin:10px 0;">Dynamic AMOLED 2X</p>
+  <p class="gold-text" style="font-size:20px; font-weight:bold;">₱45,000</p>
+</div>
+
+                <!-- PRODUCT 3 -->
+    <div class="card-3d" onclick="openModal('iPad Pro', 'ipad.jpg', '₱100,990', 'Ultimate performance with M3 chip. Large Liquid Retina XDR display perfect for work, study, and entertainment.')">
+  <img src="ipad.jpg" class="product-img">
+  <h3>Apple iPad Pro</h3>
+  <p style="color:#aaa; font-size:14px; margin:10px 0;">M3 Chip, Liquid Retina XDR</p>
+  <p class="gold-text" style="font-size:20px; font-weight:bold;">₱100,999</p>
+</div>
+
+<!---Product 3--->
+<div class="card-3d" onclick="openModal('Redmi Note 12 Pro 5G', 'redmi.jpg', '₱9,999', 'Stunning AMOLED display with 120Hz refresh rate. Powerful performance and pro-grade camera for amazing photos and videos.')">
+  <img src="redmi.jpg" class="product-img">
+  <h3>Redmi Note 12 Pro 5G</h3>
+  <p style="color:#aaa; font-size:14px; margin:10px 0;">Obsidian Black, 5G Ready</p>
+  <p class="gold-text" style="font-size:20px; font-weight:bold;">₱9,999</p>
+</div>
+
+<!---Product 4--->
+<div class="card-3d" onclick="openModal('Apple AirPods Pro', 'airpods.jpg', '₱8,499', 'Active Noise Cancellation for immersive sound. Transparency mode for hearing the world around you. Sweat and water resistant. Up to 24 hours battery life.')">
+  <img src="airpods.jpg" class="product-img">
+  <h3>Apple AirPods Pro</h3>
+  <p style="color:#aaa; font-size:14px; margin:10px 0;">White, Active Noise Cancellation</p>
+  <p class="gold-text" style="font-size:20px; font-weight:bold;">₱8,499</p>
+</div>
+
+<!---Product 5--->
+<div class="card-3d" onclick="openModal('MacBook Air', 'macbook.jpg', '₱54,999', 'Superlight and incredibly powerful. M2 chip for breakthrough speed and all-day battery life. Stunning Retina display and silent design.')">
+  <img src="macbook.jpg" class="product-img">
+  <h3>MacBook Air</h3>
+  <p style="color:#aaa; font-size:14px; margin:10px 0;">Space Gray, M2 Chip, 13.6" Display</p>
+  <p class="gold-text" style="font-size:20px; font-weight:bold;">₱54,999</p>
+ </div>
+ 
+ <!---Product 6 - Red Magic 11 Pro (SOLD OUT)--->
+<div class="card-3d" onclick="alert('⚠️ SOLD OUT NA! \SORRY!!.')" style="position:relative; opacity:0.75;">
+  
+  <!-- 🚫 Tanda na SOLD OUT -->
+  <div style="position:absolute; top:10px; right:10px; background-color:#ff0000; color:white; font-weight:bold; padding:4px 12px; border-radius:10px; font-size:12px; z-index:2;">
+      SOLD OUT
+  </div>
+
+  <img src="redmagic11pro.jpg" class="product-img" style="filter:grayscale(40%);">
+  <h3>Red Magic 11 Pro</h3>
+  <p style="color:#aaa; font-size:14px; margin:10px 0;">Black, 16GB/512GB, Gaming Beast</p>
+  <p class="gold-text" style="font-size:20px; font-weight:bold; text-decoration:line-through; color:#888;">₱39,999</p>
+</div>
+
+            </div>
+        </div>
+
+<!-- LOCATIONS -->
+<div id="locations" class="section">
+    <h2 style="text-align:center; font-size:40px; margin-bottom:20px;">Our Location</h2>
+    
+    <div style="max-width:600px; margin:auto; background:#111; padding:20px; border-radius:15px; border:2px solid gold;">
+        
+        <!-- DITO YUNG MAP -->
+        <div style="width:100%; height:300px; margin-bottom:20px; border-radius:10px; overflow:hidden; border:2px solid #333;">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.888888888889!2d120.58888888888889!3d15.166666666666666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDA5JzAwLjAiTiAxMjDCsDM1JzAwLjAiRQ!5e0!3m2!1sen!2sph!4v1234567890123!5m2!1sen!2sph" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+        <!-- DETALYE NG LUGAR -->
+        <div style="text-align:center; font-size:18px; line-height:1.8;">
+            <p style="font-size:22px; font-weight:bold; color:gold;">📍 Revolve Gadgets</p>
+            <p>Dau, Mac Arthur Highway</p>
+            <p>Pampanga, Philippines</p>
+        </div>
+
+    </div>
+        </div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+    <h2 style="text-align:center; font-size:40px; margin-bottom:20px;">About Us</h2>
+    <div style="max-width:800px; margin:auto; text-align:center;">
+        
+        <!-- ✅ CLICKABLE PICTURE ✅ -->
+        <div onclick="showMyInfo()" style="display:inline-block; cursor:pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+            <img src="image2.jpg" alt="Owner" style="width:200px; height:200px; object-fit:cover; border-radius:50%; border:4px solid gold; margin-bottom:15px;">
+        </div>
+
+        <h3 style="color:#fff; font-size:28px; margin:0;">Barquilla, Ydnyl Bon S.</h3>
+        <p style="color:#D4AF37; font-size:18px; margin-bottom:20px;">Founder & CEO, Revolve Gadgets</p>
+
+        <p style="color:#ccc; line-height:1.8; font-size:18px;">
+            Founded in 2026, <strong>Revolve Gadgets</strong> is dedicated to providing high-quality smartphones and gadgets at the best prices. 
+            We believe in technology that connects people. Your satisfaction is our priority!
+        </p>
+
+        <!-- ✅ HIDDEN INFO BOX ✅ -->
+        <div id="personalInfo" style="display:none; margin-top:30px; padding:20px; border:2px solid #D4AF37; border-radius:15px; background:rgba(0,0,0,0.5);">
+            <p style="color:white; font-size:18px; margin:8px 0;"><strong>Name:</strong> Ydnyl Barquilla</p>
+            <p style="color:white; font-size:18px; margin:8px 0;"><strong>Birthdate:</strong> August 18, 2004</p>
+            <p style="color:white; font-size:18px; margin:8px 0;"><strong>Address:</strong> Magalang, Pampanga</p>
+        </div>
+
+    </div>
+    </div>
+</div>
+
+
+<script>
+function playSound() {
+    var audio = document.getElementById('mySound');
+    audio.play();
+}
+</script>
+
+</div>
+
+        </div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+    <h2 style="text-align:center; font-size:40px; margin-bottom:20px;">Contact Us</h2>
+    <div style="text-align:center; font-size:18px; line-height:2;">
+        <p>📞 Call/Text: +63 951 051 0894</p>
+        <p>📧 Email: barquillaydnyl@gmail.com</p>
+        <p>📍 Open Daily: 8:00 AM - 8:00 PM</p>
+    </div>
+
+    <h3 style="color:gold; text-align:center; font-size:28px; margin:20px 0 10px 0;">FOLLOW US</h3>
+
+    <div style="display:flex; flex-direction:column; align-items:center; gap:15px; margin-top:20px;">
+
+        <!-- FACEBOOK BUTTON -->
+        <a href="https://www.facebook.com/ednil1818" target="_blank"
+        style="background:#1877F2; color:white; padding:15px 30px; border-radius:50px; text-decoration:none; font-weight:bold; font-size:20px; width:220px; text-align:center;
+        box-shadow: 0 10px 0 #0d5cb6, 0 15px 20px rgba(0,0,0,0.3);
+        transition: all 0.1s ease;
+        transform: translateY(0);"
+        onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 0 #0d5cb6, 0 20px 30px rgba(0,0,0,0.4)';"
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 0 #0d5cb6, 0 15px 20px rgba(0,0,0,0.3)';">
+             ⓕ Facebook
+        </a>
+
+        <!-- INSTAGRAM BUTTON -->
+        <a href="https://www.instagram.com/nylswaggg?igsh=bXdieHhjd2JwZmpm" target="_blank"
+        style="background:#E4405F; color:white; padding:15px 30px; border-radius:50px; text-decoration:none; font-weight:bold; font-size:20px; width:220px; text-align:center;
+        box-shadow: 0 10px 0 #b32e4c, 0 15px 20px rgba(0,0,0,0.3);
+        transition: all 0.1s ease;
+        transform: translateY(0);"
+        onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 0 #b32e4c, 0 20px 30px rgba(0,0,0,0.4)';"
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 0 #b32e4c, 0 15px 20px rgba(0,0,0,0.3)';">
+             🅾 𝐈𝐧𝐬𝐭𝐚𝐠𝐫𝐚𝐦
+        </a>
+            </div>
+    </div>
+</div>
+
+<!--             MODAL/POPUP SYSTEM                -->
+<!-- ============================================== -->
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        
+        <h2 id="modalTitle"></h2>
+        <img id="modalImage" src="" alt="">
+        
+        <div class="color-options">
+            <h4>Select Color:</h4>
+            <div class="color-dots">
+                <div class="color-dot color-black active" onclick="selectColor(this, 'Black')"></div>
+                <div class="color-dot color-white" onclick="selectColor(this, 'White')"></div>
+                <div class="color-dot color-red" onclick="selectColor(this, 'Red')"></div>
+            </div>
+        </div>
+
+        <div id="modalDescription"></div>
+        <h3 id="modalPrice" class="gold-text"></h3>
+
+        <button class="btn btn-primary" onclick="showOrderForm()">🛒 BUY NOW</button>
+
+        <!-- ORDER FORM -->
+        <div id="orderFormSection">
+            <h3 style="margin-top:20px; color:#D4AF37;">Order Details</h3>
+            
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="orderName" placeholder="Enter your full name">
+            </div>
+
+            <div class="input-group">
+                <label>Complete Address</label>
+                <textarea id="orderAddress" placeholder="Enter your address" rows="3"></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Payment Method</label>
+                <div class="payment-options">
+                    <div class="pay-btn active" onclick="selectPayment(this, 'COD')">Cash on Delivery</div>
+                    <div class="pay-btn" onclick="selectPayment(this, 'GCASH')">GCash</div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="submitOrder" onclick="submitOrder()">SUBMIT ORDER</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    let selectedColor = "Black";
+    let selectedPayment = "COD";
+    let currentProduct = "";
+
+    // FUNCTION TO ENTER SYSTEM
+    function submitForm() {
+        var name = document.getElementById('fullname').value;
+        var age = document.getElementById('userage').value;
+        var address = document.getElementById('useraddress').value;
+
+        if(name == "" || age == "" || address == ""){
+            alert("⚠️ Please fill up first!");
+            return;
+        }
+
+        document.getElementById('formPage').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+    }
+
+    // FUNCTION TO LEAVE SYSTEM
+    function leaveSystem() {
+        document.getElementById('fullname').value = "";
+        document.getElementById('userage').value = "";
+        document.getElementById('useraddress').value = "";
+        document.getElementById('formPage').style.display = 'flex';
+        document.getElementById('mainContent').style.display = 'none';
+    }
+
+    // FUNCTION TO CHANGE PAGES
+    function showPage(pageId) {
+        var sections = document.getElementsByClassName('section');
+        for(var i = 0; i < sections.length; i++){
+            sections[i].classList.remove('active');
+        }
+        document.getElementById(pageId).classList.add('active');
+
+        // Update active link
+        var links = document.querySelectorAll('.nav-links a');
+        links.forEach(function(link){
+            link.classList.remove('active');
+        });
+        event.target.classList.add('active');
+    }
+
+    // OPEN MODAL
+    function openModal(title, imgSrc, price, desc) {
+        currentProduct = title;
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalImage').src = imgSrc;
+        document.getElementById('modalPrice').innerText = price;
+        document.getElementById('modalDescription').innerText = desc;
+        
+        document.getElementById('productModal').style.display = "block";
+        document.getElementById('orderFormSection').style.display = "none";
+    }
+
+    // CLOSE MODAL
+    function closeModal() {
+        document.getElementById('productModal').style.display = "none";
+    }
+
+    // SELECT COLOR
+    function selectColor(element, color) {
+        selectedColor = color;
+        document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    // SELECT PAYMENT
+    function selectPayment(element, method) {
+        selectedPayment = method;
+        document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    // SHOW ORDER FORM
+    function showOrderForm() {
+        document.getElementById('orderFormSection').style.display = "block";
+    }
+
+    // SUBMIT ORDER
+    function submitOrder() {
+        var orderName = document.getElementById('orderName').value;
+        var orderAddress = document.getElementById('orderAddress').value;
+
+        if(orderName == "" || orderAddress == ""){
+            alert("⚠️ Please fill up Name and Address!");
+            return;
+        }
+
+        alert(`✅ ORDER SUCCESSFUL!\n\nProduct: ${currentProduct}\nColor: ${selectedColor}\nPayment: ${selectedPayment}\n\nThank you for purchasing! We will deliver soon!`);
+        
+        closeModal();
+        document.getElementById('orderName').value = "";
+        document.getElementById('orderAddress').value = "";
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        var modal = document.getElementById('productModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+    // NCTION PARA ILABAS ANG IMPORMASYON 
+function showMyInfo() {
+    var infoBox = document.getElementById('personalInfo');
+    if (infoBox.style.display === "none") {
+        infoBox.style.display = "block";
+    } else {
+        infoBox.style.display = "none";
+    }
+}
+
+</script>
+
+</body>
+</html>
